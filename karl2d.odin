@@ -3334,8 +3334,8 @@ update_audio_mixer :: proc() {
 
 // Create a texture that you can render into. Meaning that you can draw into it instead of drawing
 // onto the screen. Use `set_render_texture` to enable this Render Texture for drawing.
-create_render_texture :: proc(width: int, height: int) -> Render_Texture {
-	texture, render_target := rb.create_render_texture(width, height)
+create_render_texture :: proc(width: int, height: int, format := Pixel_Format.RGBA_32_Float) -> Render_Texture {
+	texture, render_target := rb.create_render_texture(width, height, format)
 
 	return {
 		texture = { 

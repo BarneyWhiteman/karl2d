@@ -512,13 +512,13 @@ d3d11_create_texture :: proc(width: int, height: int, format: Pixel_Format) -> T
 	return create_texture(width, height, format, nil)
 }
 
-d3d11_create_render_texture :: proc(width: int, height: int) -> (Texture_Handle, Render_Target_Handle) {
+d3d11_create_render_texture :: proc(width: int, height: int, format: Pixel_Format) -> (Texture_Handle, Render_Target_Handle) {
 	texture_desc := d3d11.TEXTURE2D_DESC{
 		Width      = u32(width),
 		Height     = u32(height),
 		MipLevels  = 1,
 		ArraySize  = 1,
-		Format     = dxgi_format_from_pixel_format(.RGBA_32_Float),
+		Format     = dxgi_format_from_pixel_format(format),
 		SampleDesc = {Count = 1},
 		Usage      = .DEFAULT,
 		BindFlags  = {.SHADER_RESOURCE, .RENDER_TARGET},

@@ -99,7 +99,7 @@ rbnil_texture_needs_vertical_flip :: proc(th: Texture_Handle) -> bool {
 	return false
 }
 
-rbnil_create_render_texture :: proc(width: int, height: int) -> (Texture_Handle, Render_Target_Handle) {
+rbnil_create_render_texture :: proc(width: int, height: int, format: Pixel_Format) -> (Texture_Handle, Render_Target_Handle) {
 	return {}, {}
 }
 

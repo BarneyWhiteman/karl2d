@@ -459,8 +459,8 @@ gl_texture_needs_vertical_flip :: proc(th: Texture_Handle) -> bool {
 	return tex.needs_vertical_flip
 }
 
-gl_create_render_texture :: proc(width: int, height: int) -> (Texture_Handle, Render_Target_Handle) {
-	texture := create_texture(width, height, .RGBA_32_Float, nil)
+gl_create_render_texture :: proc(width: int, height: int, format: Pixel_Format) -> (Texture_Handle, Render_Target_Handle) {
+	texture := create_texture(width, height, format, nil)
 	texture.needs_vertical_flip = true
 	
 	framebuffer: u32
